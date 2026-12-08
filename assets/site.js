@@ -50,17 +50,26 @@ document.head.insertAdjacentHTML("beforeend","<style>#i-fb,#i-star,#i-play{fill:
 
 /* ===== Menu (data comes from data.js) ===== */
 const sub=a=>"<ul class='sub'>"+a.map(([t,u,ch])=>ch?`<li class="has"><a href="${u||"#"}" data-t>${t}</a>${sub(ch)}</li>`:`<li><a href="${u}">${t}</a></li>`).join("")+"</ul>";
+/* Colleges mega menu: har college ka apna colour, courses chips mein */
+const MGC={msit:"#0B2559",bmcem:"#2457D6",bmims:"#0B7A70",bmce:"#6236B5",vce:"#A82A60",bmip:"#A9540A"};
+const megaCard=k=>{const row=COL.find(x=>x[4]===k);if(!row)return"";const[c,ps,,icn]=row;
+ const chip=(p,t)=>`<li><a href="${cu(c,p)}" title="${p}">${t}</a></li>`,grp={};
+ ps.forEach(p=>{const m=p.match(/^(.+?) \((.+)\)$/);(grp[m?m[1]:""]=grp[m?m[1]:""]||[]).push(chip(p,m?m[2].replace(" Engineering","").replace("Communication","Comm."):p))});
+ return `<div class="mc mc-${k}" style="--c:${MGC[k]}"><a class="mch" href="${cl(c)}"><span class="ib">${ic(icn)}</span><b>${c}</b>${ic("r","go")}</a><div class="mcb">${Object.entries(grp).sort((a,b)=>!a[0]-!b[0]).map(([g,l])=>`${g?`<span class="mgl">${g}</span>`:""}<ul class="mg">${l.join("")}</ul>`).join("")}</div></div>`};
+const megaHTML=()=>["msit","bmcem","bmims","bmce","vce","bmip"].map(megaCard).join("")+`<a class="mcta" href="admission-registration.html"><b>Admissions 2027 Open</b><span>Register Now ${ic("arrow")}</span></a>`;
 const menuHTML=MENU.map(([t,u,ch],i)=>{const r=i>=6?" r":"";
- if(ch==="mega")return `<li class="has mega"><a href="${u}" data-t>${t}</a><div class="sub mega-box">${COL.map(([c,ps,,k])=>`<div class="mc"><h4><span class="ib">${ic(k)}</span><a href="${cl(c)}">${c}</a></h4><ul>${ps.map(p=>`<li><a href="${cu(c,p)}">${p}</a></li>`).join("")}</ul></div>`).join("")}</div></li>`;
+ if(ch==="mega")return `<li class="has mega"><a href="${u}" data-t>${t}</a><div class="sub mega-box">${megaHTML()}</div></li>`;
  return `<li class="has${r}"><a href="${u||"#"}" data-t>${t}</a>${sub(ch)}</li>`}).join("")+`<li class="regli"><a class="regbtn pulse" href="admission-registration.html">Registration ${ic("arrow")}</a></li><li class="mx"><a href="tel:${CFG.phones[0]}">${ic("phone")} Call</a><a href="https://wa.me/${CFG.whatsapp}">${ic("chat")} WhatsApp</a></li>`;
 
 const soc=`<a href="index.html#social" aria-label="Facebook">${ic("fb")}</a><a href="index.html#social" aria-label="Instagram">${ic("ig")}</a><a href="index.html#social" aria-label="YouTube">${ic("yt")}</a><a href="index.html#social" aria-label="LinkedIn">${ic("in")}</a>`;
+/* header ke approval logos: [file, naam, official site] */
+const blogos=[["mdu.png","MDU Rohtak","https://mdu.ac.in/"],["aicte.jpg","AICTE","https://www.aicte-india.org/"],["pci.jpg","PCI","https://pci.nic.in/"],["ncte.jpg","NCTE","https://ncte.gov.in/"],["uhs.png","Pt. B.D. Sharma University of Health Sciences","https://uhsr.ac.in/"],["hsbte.png","HSBTE","https://hsbte.org.in/"]].map(([f,n,u])=>`<a href="${u}" target="_blank" rel="noopener" title="${n}"><img src="assets/img/${f}" alt="${n}" width="64" height="64"></a>`).join("");
 document.body.insertAdjacentHTML("afterbegin",`<div class="topbar"><div class="wrap"><div class="l"><a href="mailto:${CFG.emails[0]}">${ic("mail")} ${CFG.emails[0]}</a><a href="tel:${CFG.phones[0]}">${ic("phone")} ${CFG.phones[0]}</a></div><div class="soc">${soc}</div></div></div>
-<div class="brand"><div class="wrap"><a class="logo" href="index.html" aria-label="BMGI Home">BMGI</a><div class="bt"><h1>Bhagwan Mahavir Group of Institutions</h1><div class="l2">A Group of Jain Minority Institutions</div><div class="l3">Affiliated to MDU Rohtak (Haryana)</div><div class="l4">Approved by AICTE, NCTE &amp; PCI, Ministry of Education, Govt. of India</div></div><a class="regcta pulse" href="admission-registration.html">Registration<small>Admissions 2027 Open</small></a></div></div>
+<div class="brand"><div class="wrap"><a class="emb" href="index.html" aria-label="BMGI Home"><img src="assets/img/emblem.png" alt="Bhagwan Mahavir Group of Institutions emblem" width="135" height="154"></a><div class="bt"><h1>Bhagwan Mahavir Group of Institutions</h1><div class="l2">A Group of Jain Minority Institutions</div><div class="l3">Affiliated to MDU Rohtak (Haryana)</div><div class="l4">Approved by AICTE, NCTE &amp; PCI, Ministry of Education, Govt. of India</div></div><div class="blg">${blogos}</div></div></div>
 <nav class="navbar" aria-label="Main"><div class="wrap"><a class="mtitle" href="index.html">BMGI</a><a class="mreg pulse" href="admission-registration.html">Registration</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">${ic("menu")}</button><ul id="menu">${menuHTML}</ul></div></nav>`);
 /* header (menu) ko body ke start mein hi rakhna hai; page content uske baad aata hai */
-const mq=matchMedia("(max-width:1100px)"),menu=$("#menu"),nav=$(".navbar");
-menu.addEventListener("click",e=>{const a=e.target.closest("[data-t]");if(!a)return;if(a.getAttribute("href")==="#"||mq.matches){e.preventDefault();if(mq.matches)a.parentElement.classList.toggle("open")}});
+const mq=matchMedia("(max-width:1000px)"),menu=$("#menu"),nav=$(".navbar");
+menu.addEventListener("click",e=>{const a=e.target.closest("[data-t]");if(!a)return;if(a.getAttribute("href")==="#"||mq.matches||a.parentElement.classList.contains("mega")){e.preventDefault();a.focus();if(mq.matches)a.parentElement.classList.toggle("open")}});
 $("#burger").onclick=function(){const o=menu.classList.toggle("on");menu.style.top=nav.getBoundingClientRect().bottom+"px";document.body.classList.toggle("lock",o);this.setAttribute("aria-expanded",o);this.innerHTML=ic(o?"x":"menu")};
 
 /* unique programmes (duplicates ek baar) */
