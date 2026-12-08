@@ -435,3 +435,14 @@ form.enq textarea{min-height:90px;resize:vertical}form.enq input[type=file]{widt
 .bt .l2{font-size:clamp(11.5px,3.4vw,16px)}.bt .l3{font-size:clamp(11px,3.1vw,15px)}.bt .l4{font-size:clamp(9.5px,2.6vw,12.5px);line-height:1.35}
 .bt .blg{grid-column:1/-1;margin-top:10px}
 }
+
+/* v13: colleges menu: halka solid grey-blue panel, navy text */
+#menu .sub.mega-box{background:#EAF0F8}
+#menu .sub a.mch{color:var(--navy);border-bottom-color:var(--navy)}#menu .sub a.mch:hover{color:var(--red)}
+.mch .ib{background:var(--navy);color:#fff}.mch .go{color:var(--navy)}
+#menu .sub .ml a,.mdb{color:var(--text)}
+#menu .sub .ml a:before,.mdb:before{background:var(--red)}
+#menu .sub .ml a:hover,.mdb:hover,.mdd.on>.mdb{background:#fff;color:var(--red)}
+.mdb .i{color:var(--navy)}.mdd>ul{border-left-color:#B7C4DC}
+#menu .sub .mdd>ul a{color:var(--text)}#menu .sub .mdd>ul a:hover{color:var(--red)}
+@media(min-width:1001px){.mc{border-left-color:#CDD8EA}}
