@@ -50,13 +50,15 @@ document.head.insertAdjacentHTML("beforeend","<style>#i-fb,#i-star,#i-play{fill:
 
 /* ===== Menu (data comes from data.js) ===== */
 const sub=a=>"<ul class='sub'>"+a.map(([t,u,ch])=>ch?`<li class="has"><a href="${u||"#"}" data-t>${t}</a>${sub(ch)}</li>`:`<li><a href="${u}">${t}</a></li>`).join("")+"</ul>";
-/* Colleges mega menu: har college ka apna colour, courses chips mein */
+/* Colleges mega menu: har college ka card, courses list mein; B.Tech/M.Tech click par khulte hain */
 const MGC={msit:"#0B2559",bmcem:"#2457D6",bmims:"#0B7A70",bmce:"#6236B5",vce:"#A82A60",bmip:"#A9540A"};
-const megaCard=k=>{const row=COL.find(x=>x[4]===k);if(!row)return"";const[c,ps,,icn]=row;
- const chip=(p,t)=>`<li><a href="${cu(c,p)}" title="${p}">${t}</a></li>`,grp={};
- ps.forEach(p=>{const m=p.match(/^(.+?) \((.+)\)$/);(grp[m?m[1]:""]=grp[m?m[1]:""]||[]).push(chip(p,m?m[2].replace(" Engineering","").replace("Communication","Comm."):p))});
- return `<div class="mc mc-${k}" style="--c:${MGC[k]}"><a class="mch" href="${cl(c)}"><span class="ib">${ic(icn)}</span><b>${c}</b>${ic("r","go")}</a><div class="mcb">${Object.entries(grp).sort((a,b)=>!a[0]-!b[0]).map(([g,l])=>`${g?`<span class="mgl">${g}</span>`:""}<ul class="mg">${l.join("")}</ul>`).join("")}</div></div>`};
-const megaHTML=()=>["msit","bmcem","bmims","bmce","vce","bmip"].map(megaCard).join("")+`<a class="mcta" href="admission-registration.html"><b>Admissions 2027 Open</b><span>Register Now ${ic("arrow")}</span></a>`;
+const megaCard=k=>{const row=COL.find(x=>x[4]===k);if(!row)return"";const[c,ps,,icn]=row,items=[],grp={};
+ const li=(p,t)=>`<li><a href="${cu(c,p)}">${t}</a></li>`;
+ ps.forEach(p=>{const m=p.match(/^(.+?) \((.+)\)$/);if(!m){items.push(li(p,p));return}
+  if(!grp[m[1]]){grp[m[1]]=[];items.push(m[1])}grp[m[1]].push(li(p,m[2]))});
+ const rows=items.map(x=>grp[x]?`<li class="mdd"><button type="button" class="mdb" aria-expanded="false">${x}${ic("chev")}</button><ul>${grp[x].join("")}</ul></li>`:x).join("");
+ return `<div class="mc" style="--c:${MGC[k]}"><a class="mch" href="${cl(c)}"><span class="ib">${ic(icn)}</span><b>${c}</b>${ic("r","go")}</a><ul class="ml">${rows}</ul></div>`};
+const megaHTML=()=>["msit","bmcem","bmims","bmce","vce","bmip"].map(megaCard).join("");
 const menuHTML=MENU.map(([t,u,ch],i)=>{const r=i>=6?" r":"";
  if(ch==="mega")return `<li class="has mega"><a href="${u}" data-t>${t}</a><div class="sub mega-box">${megaHTML()}</div></li>`;
  return `<li class="has${r}"><a href="${u||"#"}" data-t>${t}</a>${sub(ch)}</li>`}).join("")+`<li class="regli"><a class="regbtn pulse" href="admission-registration.html">Registration ${ic("arrow")}</a></li><li class="mx"><a href="tel:${CFG.phones[0]}">${ic("phone")} Call</a><a href="https://wa.me/${CFG.whatsapp}">${ic("chat")} WhatsApp</a></li>`;
@@ -71,6 +73,10 @@ document.body.insertAdjacentHTML("afterbegin",`<div class="topbar"><div class="w
 const mq=matchMedia("(max-width:1000px)"),menu=$("#menu"),nav=$(".navbar");
 menu.addEventListener("click",e=>{const a=e.target.closest("[data-t]");if(!a)return;if(a.getAttribute("href")==="#"||mq.matches||a.parentElement.classList.contains("mega")){e.preventDefault();a.focus();if(mq.matches)a.parentElement.classList.toggle("open")}});
 $("#burger").onclick=function(){const o=menu.classList.toggle("on");menu.style.top=nav.getBoundingClientRect().bottom+"px";document.body.classList.toggle("lock",o);this.setAttribute("aria-expanded",o);this.innerHTML=ic(o?"x":"menu")};
+
+/* B.Tech / M.Tech dropdown; mega box screen ke andar hi rahe */
+menu.addEventListener("click",e=>{const b=e.target.closest(".mdb");if(!b)return;const o=b.parentElement.classList.toggle("on");b.setAttribute("aria-expanded",o);b.focus()});
+const mg=$("#menu li.mega");if(mg){const fit=()=>{const x=$(".mega-box",mg);x.style.maxHeight=mq.matches?"":Math.max(360,innerHeight-nav.getBoundingClientRect().bottom-8)+"px"};mg.addEventListener("mouseenter",fit);mg.addEventListener("focusin",fit)}
 
 /* unique programmes (duplicates ek baar) */
 const UQ=(()=>{const seen=new Set(),o=[];COL.forEach(([c,ps])=>ps.forEach(p=>{if(seen.has(p)||COL.some(x=>x[1].some(q=>q.startsWith(p+" (")))) return;seen.add(p);o.push([c,p])}));return o})();
