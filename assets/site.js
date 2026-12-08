@@ -51,13 +51,12 @@ document.head.insertAdjacentHTML("beforeend","<style>#i-fb,#i-star,#i-play{fill:
 /* ===== Menu (data comes from data.js) ===== */
 const sub=a=>"<ul class='sub'>"+a.map(([t,u,ch])=>ch?`<li class="has"><a href="${u||"#"}" data-t>${t}</a>${sub(ch)}</li>`:`<li><a href="${u}">${t}</a></li>`).join("")+"</ul>";
 /* Colleges mega menu: har college ka card, courses list mein; B.Tech/M.Tech click par khulte hain */
-const MGC={msit:"#0B2559",bmcem:"#2457D6",bmims:"#0B7A70",bmce:"#6236B5",vce:"#A82A60",bmip:"#A9540A"};
 const megaCard=k=>{const row=COL.find(x=>x[4]===k);if(!row)return"";const[c,ps,,icn]=row,items=[],grp={};
  const li=(p,t)=>`<li><a href="${cu(c,p)}">${t}</a></li>`;
  ps.forEach(p=>{const m=p.match(/^(.+?) \((.+)\)$/);if(!m){items.push(li(p,p));return}
   if(!grp[m[1]]){grp[m[1]]=[];items.push(m[1])}grp[m[1]].push(li(p,m[2]))});
  const rows=items.map(x=>grp[x]?`<li class="mdd"><button type="button" class="mdb" aria-expanded="false">${x}${ic("chev")}</button><ul>${grp[x].join("")}</ul></li>`:x).join("");
- return `<div class="mc" style="--c:${MGC[k]}"><a class="mch" href="${cl(c)}"><span class="ib">${ic(icn)}</span><b>${c}</b>${ic("r","go")}</a><ul class="ml">${rows}</ul></div>`};
+ return `<div class="mc"><a class="mch" href="${cl(c)}"><span class="ib">${ic(icn)}</span><b>${c}</b>${ic("r","go")}</a><ul class="ml">${rows}</ul></div>`};
 const megaHTML=()=>["msit","bmcem","bmims","bmce","vce","bmip"].map(megaCard).join("");
 const menuHTML=MENU.map(([t,u,ch],i)=>{const r=i>=6?" r":"";
  if(ch==="mega")return `<li class="has mega"><a href="${u}" data-t>${t}</a><div class="sub mega-box">${megaHTML()}</div></li>`;
