@@ -367,15 +367,15 @@ form.enq textarea{min-height:90px;resize:vertical}form.enq input[type=file]{widt
 .emb{flex:none}.emb img{width:92px;height:auto}
 .bt{min-width:0}.bt h1{font-size:clamp(24px,2.9vw,40px);font-weight:700;line-height:1.2;margin-bottom:2px}
 .bt .l2,.bt .l3,.bt .l4{line-height:1.45}.bt .l3{font-weight:600;color:var(--navy)}
-.blg{flex:none;display:grid;grid-template-columns:repeat(3,58px);gap:8px}
-.blg a{width:58px;height:58px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:4px;box-shadow:0 2px 8px rgba(11,37,89,.08);transition:.2s}
-.blg a:hover{border-color:var(--yel);transform:translateY(-2px)}.blg img{width:100%;height:100%;object-fit:contain}
-@media(min-width:1360px){.blg{grid-template-columns:repeat(6,56px);gap:7px}.blg a{width:56px;height:56px}}
+
+
+
+@media(min-width:1360px){}
 /* Registration ab menu ke right end par */
 @media(min-width:1001px){.regli{display:block}#menu>li>a.regbtn{border-radius:20px;border-bottom:0;padding:8px 18px}}
 @media(min-width:1001px) and (max-width:1300px){#menu>li>a{padding-left:5px;padding-right:5px;font-size:13px}#menu>li>a.regbtn{padding:7px 12px}.navbar .wrap{padding:0 10px}}
-@media(max-width:1000px){.brand .wrap{flex-wrap:wrap;justify-content:center;gap:8px 14px}.emb img{width:72px}.bt{flex:1 1 60%}.blg{grid-template-columns:repeat(6,52px);flex-basis:100%;justify-content:center}.blg a{width:52px;height:52px}}
-@media(max-width:600px){.brand .wrap{flex-direction:column;padding:10px 14px}.emb img{width:64px}.bt{flex:none}.bt h1{font-size:25px}.blg{grid-template-columns:repeat(6,minmax(0,48px));gap:6px;flex-basis:auto;width:100%}.blg a{width:100%;height:auto;aspect-ratio:1;padding:3px;border-radius:8px}}
+@media(max-width:1000px){.brand .wrap{flex-wrap:wrap;justify-content:center;gap:8px 14px}.emb img{width:72px}.bt{flex:1 1 60%}}
+@media(max-width:600px){.brand .wrap{flex-direction:column;padding:10px 14px}.emb img{width:64px}.bt{flex:none}.bt h1{font-size:25px}}
 
 /* v8: colleges mega menu: ek hi solid navy panel, columns patli line se alag (no gradient) */
 .mc{min-width:0;text-align:left}
@@ -410,19 +410,19 @@ form.enq textarea{min-height:90px;resize:vertical}form.enq input[type=file]{widt
 @media(min-width:1001px) and (max-width:1300px){#menu{gap:0}#menu>li>a{padding-left:4px;padding-right:4px;font-size:13.5px}#menu>li>a.regbtn,#menu>li:hover>a.regbtn{font-size:13px;padding:7px 11px;margin-left:0}}
 @media(min-width:1001px) and (max-width:1100px){.navbar .wrap{padding:0 6px}#menu>li>a{padding-left:2px;padding-right:2px;font-size:12.5px}#menu>li.has>a:after{font-size:8px;content:"▾"}.bt h1{font-size:28px}}
 
-/* v10: approval logos center mein, "Approved by" line ke neeche */
+/* v10: header text center */
 .brand .wrap{flex-wrap:nowrap}
-.bt .blg{display:flex;flex-wrap:nowrap;justify-content:center;gap:10px;margin-top:8px;width:auto}
-.bt .blg a{display:block;flex:0 1 54px;width:auto;min-width:0;height:auto;aspect-ratio:1}
+
+
 @media(min-width:861px){.brand .wrap:after{content:"";flex:0 0 92px}}
 @media(max-width:860px){.brand .wrap{flex-direction:column;gap:6px}.bt{flex:none;width:100%}}
-@media(max-width:600px){.bt .blg{gap:6px}.bt .blg a{flex-basis:48px}}
+@media(max-width:600px){}
 
 /* v11: naam aur bada, header logos thode chhote */
 .bt h1{font-size:clamp(30px,3.7vw,52px)}
-.bt .blg{gap:8px;margin-top:6px}.bt .blg a{flex-basis:44px;padding:3px;border-radius:9px}
+
 @media(min-width:1001px) and (max-width:1100px){.bt h1{font-size:37px}}
-@media(max-width:600px){.bt h1{font-size:29px}.bt .blg{gap:6px}.bt .blg a{flex-basis:40px}}
+@media(max-width:600px){.bt h1{font-size:29px}}
 @media(min-width:861px){.bt h1{font-size:min(52px,calc((100vw - 290px)/20.2));white-space:nowrap}}
 
 /* v12: mobile/tablet header: emblem left, naam uske bagal se, logos neeche poori width */
@@ -433,7 +433,7 @@ form.enq textarea{min-height:90px;resize:vertical}form.enq input[type=file]{widt
 .bt h1,.bt .l2,.bt .l3,.bt .l4{grid-column:2;text-align:left;min-width:0}
 .bt h1{font-size:clamp(17px,5.6vw,34px);line-height:1.22;white-space:normal;margin-bottom:3px}
 .bt .l2{font-size:clamp(11.5px,3.4vw,16px)}.bt .l3{font-size:clamp(11px,3.1vw,15px)}.bt .l4{font-size:clamp(9.5px,2.6vw,12.5px);line-height:1.35}
-.bt .blg{grid-column:1/-1;margin-top:10px}
+
 }
 
 /* v13: colleges menu: halka solid grey-blue panel, navy text */
@@ -446,3 +446,14 @@ form.enq textarea{min-height:90px;resize:vertical}form.enq input[type=file]{widt
 .mdb .i{color:var(--navy)}.mdd>ul{border-left-color:#B7C4DC}
 #menu .sub .mdd>ul a{color:var(--text)}#menu .sub .mdd>ul a:hover{color:var(--red)}
 @media(min-width:1001px){.mc{border-left-color:#CDD8EA}}
+
+/* v14: approval logos ki alag row (menu jaisi) + naam thoda chhota */
+.aprow{background:#F4F7FD;border-top:1px solid var(--line)}
+.aprow .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:1380px;padding-top:7px;padding-bottom:7px}
+.aprow a{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;padding:0 6px;border-left:1px solid #D5DEEE;color:var(--navy);font:600 14px/1.3 Inter}
+.aprow a:first-child{border-left:0}.aprow a:hover{color:var(--red)}
+.aprow img{width:46px;height:46px;flex:none;object-fit:contain;background:#fff;border-radius:50%;padding:2px}
+.brand .wrap{padding-top:10px;padding-bottom:10px}
+@media(min-width:861px){.bt h1{font-size:min(40px,calc((100vw - 290px)/20.2))}}
+@media(max-width:860px){.bt h1{font-size:clamp(16px,5vw,30px)}}
+@media(max-width:700px){.aprow .wrap{padding:6px 6px}.aprow a{padding:0 2px;border-left:0}.aprow span{display:none}.aprow img{width:100%;max-width:44px;height:auto;aspect-ratio:1}}
