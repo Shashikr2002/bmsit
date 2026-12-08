@@ -407,3 +407,11 @@ form.enq textarea{min-height:90px;resize:vertical}form.enq input[type=file]{widt
 }
 @media(min-width:1001px) and (max-width:1300px){#menu{gap:0}#menu>li>a{padding-left:4px;padding-right:4px;font-size:13.5px}#menu>li>a.regbtn,#menu>li:hover>a.regbtn{font-size:13px;padding:7px 11px;margin-left:0}}
 @media(min-width:1001px) and (max-width:1100px){.navbar .wrap{padding:0 6px}#menu>li>a{padding-left:2px;padding-right:2px;font-size:12.5px}#menu>li.has>a:after{font-size:8px;content:"▾"}.bt h1{font-size:28px}}
+
+/* v10: approval logos center mein, "Approved by" line ke neeche */
+.brand .wrap{flex-wrap:nowrap}
+.bt .blg{display:flex;flex-wrap:nowrap;justify-content:center;gap:10px;margin-top:8px;width:auto}
+.bt .blg a{display:block;flex:0 1 54px;width:auto;min-width:0;height:auto;aspect-ratio:1}
+@media(min-width:861px){.brand .wrap:after{content:"";flex:0 0 92px}}
+@media(max-width:860px){.brand .wrap{flex-direction:column;gap:6px}.bt{flex:none;width:100%}}
+@media(max-width:600px){.bt .blg{gap:6px}.bt .blg a{flex-basis:48px}}
