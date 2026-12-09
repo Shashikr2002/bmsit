@@ -488,3 +488,7 @@ form.enq textarea{min-height:90px;resize:vertical}form.enq input[type=file]{widt
 .aff img{width:clamp(34px,11vw,48px);height:clamp(34px,11vw,48px)}
 .aff b{font-size:clamp(9.5px,2.9vw,13px)}.aff em{font-size:clamp(9px,2.7vw,12px)}
 }
+
+/* v18: approved-by line */
+.hd-appr{margin-top:4px;font-size:clamp(12.5px,1.15vw,15.5px);line-height:1.4;font-weight:500;color:var(--text)}
+@media(max-width:860px){.hd-appr{font-size:clamp(10px,2.9vw,14px);margin-top:3px;line-height:1.35}}
