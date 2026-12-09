@@ -419,8 +419,8 @@ form.enq textarea{min-height:90px;resize:vertical}form.enq input[type=file]{widt
 .hd-name h1{font-size:min(37px,calc((100vw - 690px)/20));font-weight:700;line-height:1.2;white-space:nowrap}
 .hd-tag{display:flex;align-items:center;gap:14px;margin-top:4px;font:600 clamp(14px,1.4vw,19px)/1.4 Poppins;color:var(--navy)}
 .hd-tag:before,.hd-tag:after{content:"";flex:1;height:2px;background:var(--red)}
-.hd-contact{flex:none;display:grid;gap:5px;padding:2px 18px;border-left:1px solid var(--line);border-right:1px solid var(--line);font-size:13.5px;line-height:1.4}
-.hd-contact li{display:flex;align-items:center;gap:9px}.hd-contact .i{color:var(--red);width:17px;height:17px}.hd-contact a:hover{color:var(--red)}
+
+
 .hd-apply{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;background:var(--red);color:#fff;font:600 16px Poppins;white-space:nowrap}
 .hd-apply:hover{background:var(--red-d)}.hd-apply .i{width:20px;height:20px}
 .aff{background:#F1F5FD;border-top:1px solid var(--line)}
@@ -436,7 +436,7 @@ form.enq textarea{min-height:90px;resize:vertical}form.enq input[type=file]{widt
 .hd .wrap{flex-wrap:wrap;gap:10px 16px}
 .hd-name h1{font-size:min(38px,calc((100vw - 360px)/20.3))}
 .hd-apply{order:1}
-.hd-contact{order:2;flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;padding:7px 0 0;border:0;border-top:1px solid var(--line)}
+
 .aff-t{width:130px;font-size:13.5px;padding-left:10px}
 .aff li a{gap:7px;padding:0 4px}.aff img{width:40px;height:40px}.aff b{font-size:13px}.aff em{font-size:12px}.aff small{font-size:10px}
 }
@@ -451,9 +451,30 @@ form.enq textarea{min-height:90px;resize:vertical}form.enq input[type=file]{widt
 .hd-emb{padding-right:12px}.hd-emb img{width:clamp(58px,17vw,92px)}
 .hd-name{text-align:left}.hd-name h1{font-size:clamp(17px,5.4vw,34px);white-space:normal}
 .hd-tag{font-size:clamp(11px,3.2vw,16px);margin-top:3px}.hd-tag:before,.hd-tag:after{display:none}
-.hd-contact{grid-column:1/-1;order:0;gap:3px 16px;font-size:12.5px}
+
 .hd-apply{grid-column:1/-1;order:0;justify-content:center;padding:10px}
 }
 @media(max-width:600px){
 .aff li{flex:0 0 33.333%}.aff small{display:none}
+}
+
+/* v16: naam aur tagline bilkul center, dono side barabar jagah */
+.hd .wrap{display:grid;grid-template-columns:170px minmax(0,1fr) 170px;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+.hd-emb{justify-self:start;padding-right:20px}.hd-emb img{width:100px}
+.hd-name{text-align:center}.hd-apply{justify-self:end;order:0}
+.hd-name h1{font-size:min(47px,calc((100vw - 450px)/20.3))}
+.hd-tag{justify-content:center;font-size:clamp(17px,1.8vw,24px);margin-top:6px}
+@media(max-width:1199px){
+.hd .wrap{grid-template-columns:136px minmax(0,1fr) 136px;gap:12px}
+.hd-emb{padding-right:14px}.hd-emb img{width:92px}
+.hd-name h1{font-size:calc((100vw - 365px)/20.3)}
+.hd-apply{padding:11px 12px;font-size:14.5px;gap:6px}
+.hd-tag{font-size:clamp(15px,1.8vw,21px)}
+}
+@media(max-width:860px){
+.hd .wrap{grid-template-columns:auto minmax(0,1fr);gap:10px 12px;padding:10px 12px}
+.hd-emb{padding-right:12px}.hd-emb img{width:clamp(58px,17vw,92px)}
+.hd-name h1{font-size:clamp(19px,5.8vw,36px);white-space:normal}
+.hd-tag{font-size:clamp(11.5px,3.4vw,18px);margin-top:4px}
+.hd-apply{grid-column:1/-1;justify-self:stretch;justify-content:center;padding:10px;font-size:16px}
 }
