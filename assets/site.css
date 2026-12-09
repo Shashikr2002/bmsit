@@ -478,3 +478,13 @@ form.enq textarea{min-height:90px;resize:vertical}form.enq input[type=file]{widt
 .hd-tag{font-size:clamp(11.5px,3.4vw,18px);margin-top:4px}
 .hd-apply{grid-column:1/-1;justify-self:stretch;justify-content:center;padding:10px;font-size:16px}
 }
+
+/* v17: mobile: header mein Apply Now nahi, 5 approvals ek hi row mein */
+@media(max-width:860px){.hd .hd-apply{display:none}}
+@media(max-width:600px){
+.aff .wrap{padding:0 4px 8px}
+.aff ul{flex-wrap:nowrap}.aff li{flex:1 1 0}
+.aff li a{padding:0 1px;gap:3px}
+.aff img{width:clamp(34px,11vw,48px);height:clamp(34px,11vw,48px)}
+.aff b{font-size:clamp(9.5px,2.9vw,13px)}.aff em{font-size:clamp(9px,2.7vw,12px)}
+}
