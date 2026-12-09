@@ -366,23 +366,26 @@ form.enq textarea{min-height:90px;resize:vertical}form.enq input[type=file]{widt
 @media(min-width:1001px){.regli{display:block}#menu>li>a.regbtn{border-radius:20px;border-bottom:0;padding:8px 18px}}
 @media(min-width:1001px) and (max-width:1300px){#menu>li>a{padding-left:5px;padding-right:5px;font-size:13px}#menu>li>a.regbtn{padding:7px 12px}.navbar .wrap{padding:0 10px}}
 
-/* v8: colleges mega menu: ek hi solid navy panel, columns patli line se alag (no gradient) */
+/* v8: colleges mega menu: white panel, naam ke hisaab se icon, list + dropdown (no gradient) */
 .mc{min-width:0;text-align:left}
-#menu .sub a.mch{display:flex;align-items:center;gap:12px;padding:6px 12px 10px;min-height:58px;background:none;color:#fff;font:600 15.5px/1.35 Poppins;border-bottom:2px solid var(--yel)}
-#menu .sub a.mch:before{display:none}#menu .sub a.mch:hover{background:none;color:var(--yel)}
-.mch .ib{width:38px;height:38px;font-size:19px;border-radius:9px;background:#fff;color:var(--navy)}.mch b{flex:1;min-width:0;font-weight:600}.mch .go{color:var(--yel)}
-.ml{padding:6px 0 4px}
-#menu .sub .ml a,.mdb{display:flex;align-items:center;gap:10px;width:100%;padding:4px 12px;border:0;border-radius:6px;background:none;font:500 15px/1.5 Inter;color:#fff;text-align:left;cursor:pointer;position:static}
-#menu .sub .ml a:before,.mdb:before{content:"";position:static;flex:none;width:6px;height:6px;margin:0;border-radius:50%;background:var(--yel)}
-#menu .sub .ml a:hover,.mdb:hover{background:#1B3A78;color:var(--yel)}
-.mdb .i{margin-left:auto;color:var(--yel);width:20px;height:20px;transition:transform .2s}.mdd.on>.mdb .i{transform:rotate(180deg)}.mdd.on>.mdb{background:#1B3A78}
-.mdd>ul{display:none;margin:3px 0 5px 15px;border-left:1px solid #4A66A0}.mdd.on>ul{display:block}
-#menu .sub .mdd>ul a{font-weight:400;font-size:14.5px;padding:5px 10px 5px 16px;color:#DCE5F7}#menu .sub .mdd>ul a:before{display:none}
-#menu .sub.mega-box{background:var(--navy);border-top-color:var(--yel)}
+#menu .sub a.mch{display:flex;align-items:center;gap:12px;padding:4px 10px 9px;min-height:54px;background:none;color:var(--navy);font:600 15px/1.35 Poppins;border-bottom:2px solid var(--line)}
+#menu .sub a.mch:before{display:none}#menu .sub a.mch:hover{background:none;color:var(--red);border-bottom-color:var(--red)}
+.mch .ib{width:42px;height:42px;font-size:23px;border-radius:10px;background:#EEF3FD;color:var(--navy);border:1px solid #D6E0F5;transition:.2s}
+.mch:hover .ib{background:var(--navy);border-color:var(--navy);color:#fff}
+.mch b{flex:1;min-width:0;font-weight:600}.mch .go{color:var(--red)}
+.ml{padding:5px 0 2px}
+#menu .sub .ml a,.mdb{display:flex;align-items:center;gap:10px;width:100%;padding:3px 10px;border:0;border-radius:7px;background:none;font:500 14.5px/1.55 Inter;color:var(--text);text-align:left;cursor:pointer;position:static}
+#menu .sub .ml a:before,.mdb:before{content:"";position:static;flex:none;width:5px;height:5px;margin:0 1px;border:solid var(--red);border-width:1.5px 1.5px 0 0;border-radius:0;background:none;transform:rotate(45deg)}
+#menu .sub .ml a:hover,.mdb:hover{background:#EEF3FD;color:var(--navy)}
+.mdb{font-weight:600}.mdb .i{margin-left:auto;width:22px;height:22px;padding:3px;border-radius:50%;background:#EEF3FD;color:var(--navy);transition:transform .2s}
+.mdd.on>.mdb{background:#EEF3FD;color:var(--navy)}.mdd.on>.mdb .i{transform:rotate(180deg);background:var(--navy);color:#fff}
+.mdd>ul{display:none;margin:3px 0 5px 13px;padding-left:4px;border-left:2px solid #D6E0F5}.mdd.on>ul{display:block}
+#menu .sub .mdd>ul a{font-weight:400;font-size:14px;padding:4px 10px}#menu .sub .mdd>ul a:before{display:none}
+#menu .sub.mega-box{background:#fff;border-top-color:var(--red)}
 @media(min-width:1001px){
-#menu .mega-box{left:50%;transform:translateX(-50%);width:1320px;max-width:calc(100% - 16px);min-height:440px;overflow:auto;overscroll-behavior:contain;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;row-gap:18px;column-gap:0;padding:16px 8px 18px;border-radius:0 0 12px 12px;box-shadow:0 18px 40px rgba(11,37,89,.35)}
+#menu .mega-box{left:50%;transform:translateX(-50%);width:1320px;max-width:calc(100% - 16px);min-height:400px;overflow:auto;overscroll-behavior:contain;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;row-gap:14px;column-gap:0;padding:12px 8px 14px;border-radius:0 0 12px 12px;box-shadow:0 18px 44px rgba(11,37,89,.22)}
 #menu li.mega:hover>.mega-box,#menu li.mega:focus-within>.mega-box{display:grid}
-.mc{padding:0 14px;border-left:1px solid #2C477E}.mc:nth-child(3n+1){border-left:0}
+.mc{padding:0 14px;border-left:1px solid var(--line)}.mc:nth-child(3n+1){border-left:0}
 }
 @media(max-width:1000px){#menu .mc{margin:0 0 14px}#menu .sub a.mch{min-height:0;font-size:14.5px}#menu .sub .ml a,.mdb{padding-top:10px;padding-bottom:10px}}
 
@@ -398,18 +401,6 @@ form.enq textarea{min-height:90px;resize:vertical}form.enq input[type=file]{widt
 }
 @media(min-width:1001px) and (max-width:1300px){#menu{gap:0}#menu>li>a{padding-left:4px;padding-right:4px;font-size:13.5px}#menu>li>a.regbtn,#menu>li:hover>a.regbtn{font-size:13px;padding:7px 11px;margin-left:0}}
 @media(min-width:1001px) and (max-width:1100px){.navbar .wrap{padding:0 6px}#menu>li>a{padding-left:2px;padding-right:2px;font-size:12.5px}#menu>li.has>a:after{font-size:8px;content:"▾"}}
-
-/* v13: colleges menu: halka solid grey-blue panel, navy text */
-#menu .sub.mega-box{background:#EAF0F8}
-#menu .sub a.mch{color:var(--navy);border-bottom-color:var(--navy)}#menu .sub a.mch:hover{color:var(--red)}
-.mch .ib{background:var(--navy);color:#fff}.mch .go{color:var(--navy)}
-#menu .sub .ml a,.mdb{color:var(--text)}
-#menu .sub .ml a:before,.mdb:before{background:var(--red)}
-#menu .sub .ml a:hover,.mdb:hover,.mdd.on>.mdb{background:#fff;color:var(--red)}
-.mdb .i{color:var(--navy)}.mdd>ul{border-left-color:#B7C4DC}
-#menu .sub .mdd>ul a{color:var(--text)}#menu .sub .mdd>ul a:hover{color:var(--red)}
-@media(min-width:1001px){.mc{border-left-color:#CDD8EA}}
-
 
 /* v15: header (emblem | naam | contacts | Apply Now) + Approvals & Affiliations row. Red + navy, no gradient */
 .hd{background:#fff}

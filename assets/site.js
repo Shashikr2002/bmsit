@@ -6,6 +6,10 @@ const ic=(n,c="")=>`<svg class="i ${c}"><use href="#i-${n}"/></svg>`;
 /* ===== SVG sprite (ek baar, reuse) ===== */
 const P=(id,d,v="0 0 24 24")=>`<symbol id="i-${id}" viewBox="${v}">${d}</symbol>`;
 document.body.insertAdjacentHTML("afterbegin",`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${[
+P("cpu",'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'),
+P("hardhat",'<path d="M2 19h20M4 19v-3a8 8 0 0 1 16 0v3M10 8.3V5h4v3.3M10 8.3V13M14 8.3V13"/>'),
+P("med",'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 7.5v9M7.5 12h9"/>'),
+P("teach",'<path d="M3 4h18v12H3zM12 16v5M8 21h8M7 8.5h7M7 12h4"/>'),
 P("mail",'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
 P("phone",'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>'),
 P("pin",'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'),
@@ -51,25 +55,27 @@ document.head.insertAdjacentHTML("beforeend","<style>#i-fb,#i-star,#i-play{fill:
 /* ===== Menu (data comes from data.js) ===== */
 const sub=a=>"<ul class='sub'>"+a.map(([t,u,ch])=>ch?`<li class="has"><a href="${u||"#"}" data-t>${t}</a>${sub(ch)}</li>`:`<li><a href="${u}">${t}</a></li>`).join("")+"</ul>";
 /* Colleges mega menu: har college ka card, courses list mein; B.Tech/M.Tech click par khulte hain */
-const megaCard=k=>{const row=COL.find(x=>x[4]===k);if(!row)return"";const[c,ps,,icn]=row,items=[],grp={};
+/* college ke naam ke hisaab se icon */
+const MGI={msit:"cpu",bmcem:"hardhat",bmims:"med",bmce:"cap",vce:"teach",bmip:"tool"};
+const megaCard=k=>{const row=COL.find(x=>x[4]===k);if(!row)return"";const[c,ps]=row,icn=MGI[k],items=[],grp={};
  const li=(p,t)=>`<li><a href="${cu(c,p)}">${t}</a></li>`;
  ps.forEach(p=>{const m=p.match(/^(.+?) \((.+)\)$/);if(!m){items.push(li(p,p));return}
   if(!grp[m[1]]){grp[m[1]]=[];items.push(m[1])}grp[m[1]].push(li(p,m[2]))});
  const rows=items.map(x=>grp[x]?`<li class="mdd"><button type="button" class="mdb" aria-expanded="false">${x}${ic("chev")}</button><ul>${grp[x].join("")}</ul></li>`:x).join("");
  return `<div class="mc"><a class="mch" href="${cl(c)}"><span class="ib">${ic(icn)}</span><b>${c}</b>${ic("r","go")}</a><ul class="ml">${rows}</ul></div>`};
 const megaHTML=()=>["msit","bmcem","bmims","bmce","vce","bmip"].map(megaCard).join("");
-const menuHTML=MENU.map(([t,u,ch],i)=>{const r=i>=6?" r":"";
+const menuHTML=`<li><a href="index.html">Home</a></li>`+MENU.map(([t,u,ch],i)=>{const r=i>=6?" r":"";
  if(ch==="mega")return `<li class="has mega"><a href="${u}" data-t>${t}</a><div class="sub mega-box">${megaHTML()}</div></li>`;
- return `<li class="has${r}"><a href="${u||"#"}" data-t>${t}</a>${sub(ch)}</li>`}).join("")+`<li class="regli"><a class="regbtn pulse" href="admission-registration.html">Registration ${ic("arrow")}</a></li><li class="mx"><a href="tel:${CFG.phones[0]}">${ic("phone")} Call</a><a href="https://wa.me/${CFG.whatsapp}">${ic("chat")} WhatsApp</a></li>`;
+ return `<li class="has${r}"><a href="${u||"#"}" data-t>${t}</a>${sub(ch)}</li>`}).join("")+`<li class="mx"><a href="tel:${CFG.phones[0]}">${ic("phone")} Call</a><a href="https://wa.me/${CFG.whatsapp}">${ic("chat")} WhatsApp</a></li>`;
 
 const soc=`<a href="index.html#social" aria-label="Facebook">${ic("fb")}</a><a href="index.html#social" aria-label="Instagram">${ic("ig")}</a><a href="index.html#social" aria-label="YouTube">${ic("yt")}</a><a href="index.html#social" aria-label="LinkedIn">${ic("in")}</a>`;
 /* Approvals & Affiliations row: [logo, naam, status, kin programmes ke liye, official site] */
-const affHTML=[["aicte.jpg","AICTE","Approved","Applicable Programmes","https://www.aicte-india.org/"],["pci.jpg","PCI","Approved","Pharmacy Programmes","https://pci.nic.in/"],["ncte.jpg","NCTE","Recognised","Teacher Education Programmes","https://ncte.gov.in/"],["mdu.png","MDU Rohtak","Affiliated","","https://mdu.ac.in/"],["hsbte.png","HSBTE","Affiliated","Polytechnic Programmes","https://hsbte.org.in/"]].map(([f,n,st,pg,u])=>`<li><a href="${u}" target="_blank" rel="noopener"><img src="assets/img/${f}" alt="${n} logo" width="52" height="52"><span><b>${n}</b><em>${st}</em>${pg?`<small>(${pg})</small>`:""}</span></a></li>`).join("");
+const affHTML=[["aicte.jpg","AICTE","Approved","Applicable Programmes","https://www.aicte-india.org/"],["pci.jpg","PCI","Approved","Pharmacy Programmes","https://pci.nic.in/"],["ncte.jpg","NCTE","Recognised","Teacher Education Programmes","https://ncte.gov.in/"],["mdu.png","MDU Rohtak","Affiliated","","https://mdu.ac.in/"],["hsbte.png","HSBTE","Affiliated","Polytechnic Programmes","https://hsbte.org.in/"],["uhs.png","Pt. BDS UHS","Affiliated","","https://uhsr.ac.in/"]].map(([f,n,st,pg,u])=>`<li><a href="${u}" target="_blank" rel="noopener"><img src="assets/img/${f}" alt="${n} logo" width="52" height="52"><span><b>${n}</b><em>${st}</em>${pg?`<small>(${pg})</small>`:""}</span></a></li>`).join("");
 
 document.body.insertAdjacentHTML("afterbegin",`<div class="topbar"><div class="wrap"><div class="l"><a href="mailto:${CFG.emails[0]}">${ic("mail")} ${CFG.emails[0]}</a><a href="tel:${CFG.phones[0]}">${ic("phone")} ${CFG.phones[0]}</a></div><div class="soc">${soc}</div></div></div>
 <div class="hd"><div class="wrap"><a class="hd-emb" href="index.html" aria-label="BMGI Home"><img src="assets/img/emblem.png" alt="Bhagwan Mahavir Group of Institutions emblem" width="135" height="154"></a><div class="hd-name"><h1>Bhagwan Mahavir Group of Institutions</h1><div class="hd-tag"><span>A Group of Jain Minority Institutions</span></div><div class="hd-appr">Approved by Min. of Education &amp; Min. of Health and Family Welfare, Govt. of India</div></div><a class="hd-apply" href="admission-registration.html">${ic("cap")} Apply Now</a></div></div>
 <div class="aff"><div class="wrap"><div class="aff-t">Approvals &amp; Affiliations</div><ul>${affHTML}</ul></div></div>
-<nav class="navbar" aria-label="Main"><div class="wrap"><a class="mtitle" href="index.html">BMGI</a><a class="mreg pulse" href="admission-registration.html">Registration</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">${ic("menu")}</button><ul id="menu">${menuHTML}</ul></div></nav>`);
+<nav class="navbar" aria-label="Main"><div class="wrap"><a class="mtitle" href="index.html">BMGI</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">${ic("menu")}</button><ul id="menu">${menuHTML}</ul></div></nav>`);
 /* header (menu) ko body ke start mein hi rakhna hai; page content uske baad aata hai */
 const mq=matchMedia("(max-width:1000px)"),menu=$("#menu"),nav=$(".navbar");
 menu.addEventListener("click",e=>{const a=e.target.closest("[data-t]");if(!a)return;if(a.getAttribute("href")==="#"||mq.matches||a.parentElement.classList.contains("mega")){e.preventDefault();a.focus();if(mq.matches)a.parentElement.classList.toggle("open")}});
