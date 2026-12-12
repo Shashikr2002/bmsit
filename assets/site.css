@@ -106,13 +106,6 @@ form.enq input:focus{border-color:var(--navy);outline:2px solid rgba(11,37,89,.1
 .ctx{background:#EAF0FF;border:1px solid var(--yel);border-radius:9px;padding:6px 12px;font-size:14px}
 .ok{display:none;background:#e7f6ec;color:#14632b;padding:8px;border-radius:9px;font-size:14px}
 .fh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.fh small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
-.dd{position:relative}
-.ddb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border:1px solid #cdd6e4;border-radius:9px;background:#fff;font:15px Inter;color:var(--text);cursor:pointer;text-align:left;min-width:0}
-.ddb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.ddb .i{color:var(--navy);transition:.2s}.dd.open .ddb .i{transform:rotate(180deg)}.dd.open .ddb{border-color:var(--navy)}.dd.err .ddb{border-color:var(--red);background:#fff5f5}
-.ddp{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(11,37,89,.22);max-height:290px;overflow:auto;z-index:60;padding:4px 6px 6px}.dd.open .ddp{display:block}
-.ddh{display:flex;gap:8px;align-items:center;background:var(--navy);color:#fff;font:600 13px Poppins;padding:7px 10px;border-radius:8px;margin:6px 0 3px}.ddh .i{color:var(--yel)}
-.ddo{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 10px 6px 28px;font:14px Inter;color:var(--text);cursor:pointer;position:relative;border-radius:6px}
-.ddo:before{content:"";position:absolute;left:13px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--yel)}.ddo:hover,.ddo.on{background:#EAF0FF;color:var(--navy)}
 /* about / process / colleges */
 .imgph{border-radius:var(--r);aspect-ratio:4/3;background:linear-gradient(135deg,#dbe6f7,#b5c9ea);display:grid;place-items:center;color:var(--navy);font-weight:600;text-align:center;padding:10px;box-shadow:var(--sh)}
 .about h3{font-size:clamp(21px,2.6vw,27px);margin-bottom:8px}.about p{margin-bottom:10px;color:var(--muted)}
@@ -483,3 +476,18 @@ form.enq textarea{min-height:90px;resize:vertical}form.enq input[type=file]{widt
 /* v18: approved-by line */
 .hd-appr{margin-top:4px;font-size:clamp(12.5px,1.15vw,15.5px);line-height:1.4;font-weight:500;color:var(--text)}
 @media(max-width:860px){.hd-appr{font-size:clamp(10px,2.9vw,14px);margin-top:3px;line-height:1.35}}
+/* v19: header address + direct admission, tagline, providers, spacing */
+section{padding:26px 0}.st-sec{padding:6px 0}.sec-h{margin-bottom:18px}
+.hd-loc{margin-top:2px;font:600 clamp(13px,1.25vw,17px)/1.4 Poppins;color:var(--red)}
+.hd-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;justify-self:end}
+.hd-da{font:700 13.5px/1.3 Poppins;color:var(--red)}.hd-side small{font-size:11.5px;line-height:1.3;font-weight:600;color:var(--navy)}
+@media(max-width:1199px){.hd-da{font-size:11.5px}.hd-side small{font-size:10.5px}}
+@media(max-width:860px){.hd-loc{font-size:clamp(11px,3vw,15px)}.hd-side{grid-column:1/-1;justify-self:stretch;align-items:center;text-align:center}.hd-side small{display:none}.hd-da{width:100%;padding:5px;border-radius:8px;background:var(--red);color:#fff;font-size:13.5px}}
+.tagline{background:var(--red);color:#fff;text-align:center;padding:11px 0;font-size:clamp(14px,1.6vw,18px);line-height:1.45}.tagline b{font-family:Poppins}
+.about .two{align-items:stretch}.about .imgph{aspect-ratio:auto;min-height:280px;height:100%}
+.provs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+.prov{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text)}.prov:hover{border-color:var(--red)}
+.prov .lg{flex:none;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 13px Poppins}.prov b{display:block;color:var(--navy);font:600 15px Poppins}.prov small{color:var(--muted)}
+.sb{grid-template-columns:repeat(5,1fr)}
+@media(max-width:860px){section{padding:20px 0}.st-sec{padding:4px 0}.provs{grid-template-columns:1fr}.sb{grid-template-columns:1fr 1fr}.about .imgph{min-height:200px}}
+@media(max-width:600px){.center .btn{white-space:normal;text-align:center;max-width:100%}.slide .ph{padding-left:56px;padding-right:56px}.slide .ph h2{font-size:22px}.slide .ph p{font-size:13.5px}}

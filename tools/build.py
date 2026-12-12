@@ -425,7 +425,7 @@ def build():
                  + (f"<h2>Approval & Affiliation</h2>{table([['Approved By', 'Affiliated To'], [ap[1], ap[2]]])}" if ap else "")
                  + (f'<h2>Other Programmes at this College</h2><ul class="bl">{others}</ul>' if others else ""))
             page(f"{key}-{slug(p)}.html", p, [("Colleges", "index.html#colleges"), (name, f"college-{key}.html")], b, name,
-                 f"{p} – admissions 2027 open.", f'<div class="chips"><span class="chip"><svg class="i"><use href="#i-clock"/></svg>{esc(row[1]) if row else "Duration as per norms"}</span></div>')
+                 f"{p} – Direct Admission 2027 open.", f'<div class="chips"><span class="chip"><svg class="i"><use href="#i-clock"/></svg>{esc(row[1]) if row else "Duration as per norms"}</span></div>')
     # --- Academics
     ac = S(B, "4. ACADEMICS")
     page("academics.html", "Academics", [], R(ac, "Academics"))
@@ -445,7 +445,7 @@ def build():
          pg + R(S(B, "Common Eligibility Note")))
     page("admission-registration.html", "Registration", [("Admission", "admission.html")],
          '<div id="portal"></div><noscript><p>Please enable JavaScript to use the registration portal.</p></noscript>',
-         side=False, lead="Admissions 2027 – register, apply and track your application.",
+         side=False, lead="Direct Admission 2027 – register, apply and track your application.",
          css='<link rel="stylesheet" href="assets/portal.css">', extra='<script src="assets/portal.js"></script>')
     # --- Placements
     pl = S(B, "8. PLACEMENTS")

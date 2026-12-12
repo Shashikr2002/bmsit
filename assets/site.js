@@ -10,6 +10,7 @@ P("cpu",'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" wi
 P("hardhat",'<path d="M2 19h20M4 19v-3a8 8 0 0 1 16 0v3M10 8.3V5h4v3.3M10 8.3V13M14 8.3V13"/>'),
 P("med",'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 7.5v9M7.5 12h9"/>'),
 P("teach",'<path d="M3 4h18v12H3zM12 16v5M8 21h8M7 8.5h7M7 12h4"/>'),
+P("tw",'<path d="M4 3h4.6l11.4 18h-4.6zM4 21l6.6-7.3M20 3l-6.6 7.3"/>'),
 P("mail",'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
 P("phone",'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>'),
 P("pin",'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'),
@@ -68,12 +69,12 @@ const menuHTML=`<li><a href="index.html">Home</a></li>`+MENU.map(([t,u,ch],i)=>{
  if(ch==="mega")return `<li class="has mega"><a href="${u}" data-t>${t}</a><div class="sub mega-box">${megaHTML()}</div></li>`;
  return `<li class="has${r}"><a href="${u||"#"}" data-t>${t}</a>${sub(ch)}</li>`}).join("")+`<li class="mx"><a href="tel:${CFG.phones[0]}">${ic("phone")} Call</a><a href="https://wa.me/${CFG.whatsapp}">${ic("chat")} WhatsApp</a></li>`;
 
-const soc=`<a href="index.html#social" aria-label="Facebook">${ic("fb")}</a><a href="index.html#social" aria-label="Instagram">${ic("ig")}</a><a href="index.html#social" aria-label="YouTube">${ic("yt")}</a><a href="index.html#social" aria-label="LinkedIn">${ic("in")}</a>`;
+const soc=`<a href="index.html#social" aria-label="Facebook">${ic("fb")}</a><a href="index.html#social" aria-label="Instagram">${ic("ig")}</a><a href="index.html#social" aria-label="YouTube">${ic("yt")}</a><a href="index.html#social" aria-label="LinkedIn">${ic("in")}</a><a href="index.html#social" aria-label="Twitter (X)">${ic("tw")}</a>`;
 /* Approvals & Affiliations row: [logo, naam, status, kin programmes ke liye, official site] */
 const affHTML=[["aicte.jpg","AICTE","Approved","Applicable Programmes","https://www.aicte-india.org/"],["pci.jpg","PCI","Approved","Pharmacy Programmes","https://pci.nic.in/"],["ncte.jpg","NCTE","Recognised","Teacher Education Programmes","https://ncte.gov.in/"],["mdu.png","MDU Rohtak","Affiliated","","https://mdu.ac.in/"],["hsbte.png","HSBTE","Affiliated","Polytechnic Programmes","https://hsbte.org.in/"],["uhs.png","Pt. BDS UHS","Affiliated","","https://uhsr.ac.in/"]].map(([f,n,st,pg,u])=>`<li><a href="${u}" target="_blank" rel="noopener"><img src="assets/img/${f}" alt="${n} logo" width="52" height="52"><span><b>${n}</b><em>${st}</em>${pg?`<small>(${pg})</small>`:""}</span></a></li>`).join("");
 
 document.body.insertAdjacentHTML("afterbegin",`<div class="topbar"><div class="wrap"><div class="l"><a href="mailto:${CFG.emails[0]}">${ic("mail")} ${CFG.emails[0]}</a><a href="tel:${CFG.phones[0]}">${ic("phone")} ${CFG.phones[0]}</a></div><div class="soc">${soc}</div></div></div>
-<div class="hd"><div class="wrap"><a class="hd-emb" href="index.html" aria-label="BMGI Home"><img src="assets/img/emblem.png" alt="Bhagwan Mahavir Group of Institutions emblem" width="135" height="154"></a><div class="hd-name"><h1>Bhagwan Mahavir Group of Institutions</h1><div class="hd-tag"><span>A Group of Jain Minority Institutions</span></div><div class="hd-appr">Approved by Min. of Education &amp; Min. of Health and Family Welfare, Govt. of India</div></div><a class="hd-apply" href="admission-registration.html">${ic("cap")} Apply Now</a></div></div>
+<div class="hd"><div class="wrap"><a class="hd-emb" href="index.html" aria-label="BMGI Home"><img src="assets/img/emblem.png" alt="Bhagwan Mahavir Group of Institutions emblem" width="135" height="154"></a><div class="hd-name"><h1>Bhagwan Mahavir Group of Institutions</h1><div class="hd-loc">Jagdishpur, Sonipat, Delhi NCR</div><div class="hd-tag"><span>A Group of Jain Minority Institutions</span></div><div class="hd-appr">Approved by Ministry of Education &amp; Ministry of Health and Family Welfare, Govt. of India</div></div><div class="hd-side"><b class="hd-da">Direct Admission 2027</b><a class="hd-apply" href="admission-registration.html">${ic("cap")} Apply Now</a><small>Apply Now for Direct Admission</small></div></div></div>
 <div class="aff"><div class="wrap"><div class="aff-t">Approvals &amp; Affiliations</div><ul>${affHTML}</ul></div></div>
 <nav class="navbar" aria-label="Main"><div class="wrap"><a class="mtitle" href="index.html">BMGI</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">${ic("menu")}</button><ul id="menu">${menuHTML}</ul></div></nav>`);
 /* header (menu) ko body ke start mein hi rakhna hai; page content uske baad aata hai */
@@ -95,10 +96,10 @@ const EXPLORE=[["About Us","about.html"],["Academics","academics.html"],["Admiss
 const POLICY=[["Mandatory Disclosure","mandatory-disclosure-aicte.html"],["Student Support","student-support.html"],["Anti-Ragging","anti-ragging.html"],["Grievance Redressal","mandatory-disclosure-grievance-redressal.html"],["Internal Complaints Committee","mandatory-disclosure-icc.html"],["NIRF","nirf.html"],["Fee Refund Policy","admission-fee-refund-policy.html"],["Privacy Policy","privacy-policy.html"],["Terms & Conditions","terms-and-conditions.html"],["Disclaimer","disclaimer.html"],["Sitemap","sitemap.html"]];
 const FL=(t,l)=>`<li><a href="${l}">${t}</a></li>`;
 document.body.insertAdjacentHTML("beforeend",`<footer><div class="wrap">
-<div class="fb"><a class="logo" href="index.html">BMGI</a><div><h2>Bhagwan Mahavir Group of Institutions</h2><p>A Group of Jain Minority Institutions • Affiliated to MDU Rohtak (Haryana)</p></div><div class="soc">${soc}</div></div>
-<div class="fcta"><div><h3>Admissions 2027 are Open</h3><p>Direct admission on document verification – start with a quick registration.</p></div><div><a class="btn yel lg pulse" href="admission-registration.html">Registration ${ic("arrow")}</a><a class="btn out lg" href="index.html#enquiry">Contact Us</a></div></div>
+<div class="fb"><a class="logo" href="index.html">BMGI</a><div><h2>Bhagwan Mahavir Group of Institutions</h2><p>Jagdishpur, Sonipat, Delhi NCR • A Group of Jain Minority Institutions • Affiliated to MDU Rohtak (Haryana)</p></div><div class="soc">${soc}</div></div>
+<div class="fcta"><div><h3>Direct Admission 2027 is Open</h3><p>Direct admission on document verification – start with a quick registration.</p></div><div><a class="btn yel lg pulse" href="admission-registration.html">Registration ${ic("arrow")}</a><a class="btn out lg" href="index.html#enquiry">Contact Us</a></div></div>
 <div class="fg">
-<div><h4>Our Colleges</h4><ul class="bl">${COL.map(([c])=>FL(c,cl(c))).join("")}</ul></div>
+<div><h4>Our Institutions</h4><ul class="bl">${COL.map(([c])=>FL(c,cl(c))).join("")}</ul></div>
 <div><h4>Explore</h4><ul class="bl">${EXPLORE.map(x=>FL(...x)).join("")}</ul></div>
 <div><h4>Disclosure &amp; Policies</h4><ul class="bl">${POLICY.map(x=>FL(...x)).join("")}</ul></div>
 <div><h4>Contact Us</h4><ul class="fci"><li>${ic("pin")}<span><b>Campus</b>${CFG.campus}</span></li><li>${ic("pin")}<span><b>Corporate Office</b>${CFG.corp}</span></li><li>${ic("phone")}<span>${CFG.phones.map(p=>`<a href="tel:${p}">${p}</a>`).join("<br>")}</span></li><li>${ic("mail")}<span>${CFG.emails.map(p=>`<a href="mailto:${p}">${p}</a>`).join("<br>")}</span></li><li>${ic("clock")}<span>${CFG.hours}</span></li></ul></div>
@@ -117,40 +118,35 @@ addEventListener("scroll",()=>$("#top").classList.toggle("on",scrollY>500),{pass
  w.forEach(x=>{x.classList.add("rv");o.observe(x)});setTimeout(()=>w.forEach(x=>x.classList.add("in")),3000)})();
 
 /* ===== Enquiry form + custom course dropdown ===== */
-const dd=list=>`<div class="dd"><button type="button" class="ddb" aria-haspopup="listbox" aria-expanded="false"><span>Select course</span>${ic("chev")}</button><input type="hidden" name="course"><div class="ddp" role="listbox">${list.map(([c,ps])=>`<div class="ddh">${ic("bank")}${c}</div>${ps.map(p=>`<button type="button" role="option" class="ddo" data-v="${p} – ${c}">${p}</button>`).join("")}`).join("")}</div></div>`;
-const mk=(src,col)=>{const list=col?COL.filter(c=>c[0]===col):COL;
- return `<form class="enq" data-src="${src}">${col?`<div class="ctx full"><b>College:</b> ${col}</div><input type="hidden" name="college" value="${col}">`:""}
+/* courses bina duplicate; "B.Tech" tabhi jab uski branches list mein na hon */
+const courses=col=>{const a=[...new Set((col?COL.filter(c=>c[0]===col):COL).flatMap(c=>c[1]))];return a.filter(p=>!a.some(q=>q.startsWith(p+" (")))};
+const opts=(first,a)=>`<option value="">${first}</option>`+a.map(p=>`<option>${p}</option>`).join("");
+const mk=(src,col)=>{return `<form class="enq" data-src="${src}">${col?`<div class="ctx full"><b>College:</b> ${col}</div><input type="hidden" name="college" value="${col}">`:`<div class="full"><label>Select College</label><select name="college" required>${opts("Select college",COL.map(c=>c[0]))}</select></div>`}
  <div><label>Name</label><input name="name" required autocomplete="name"></div>
  <div><label>Phone Number</label><input name="phone" type="tel" required pattern="[0-9+\\- ]{10,15}" autocomplete="tel"></div>
  <div><label>Email</label><input name="email" type="email" required autocomplete="email"></div>
  <div><label>City</label><input name="city" required autocomplete="address-level2"></div>
- <div class="full"><label>Course</label>${dd(list)}</div>
+ <div class="full"><label>Course</label><select name="course" required>${opts("Select course",courses(col))}</select></div>
  <label class="tc2 full"><input type="checkbox" name="terms" required><span>I accept the <a href="terms-and-conditions.html" target="_blank">Terms &amp; Conditions</a> and <a href="privacy-policy.html" target="_blank">Privacy Policy</a>.</span></label>
  <button class="btn full" type="submit">Submit ${ic("arrow")}</button><div class="ok full">Thank you! (Demo – backend connect hona baaki hai)</div></form>`};
-const closeDD=()=>$$(".dd.open").forEach(d=>{d.classList.remove("open");$(".ddb",d).setAttribute("aria-expanded",false)});
+document.addEventListener("change",e=>{const c=e.target.closest('form.enq select[name="college"]');if(c)$('select[name="course"]',c.form).innerHTML=opts("Select course",courses(c.value))});
 document.addEventListener("click",e=>{
- const b=e.target.closest(".ddb"),o=e.target.closest(".ddo");
- if(b){const d=b.parentElement,was=d.classList.contains("open");closeDD();if(!was){d.classList.add("open");b.setAttribute("aria-expanded",true)}return}
- if(o){const d=o.closest(".dd");$("input",d).value=o.dataset.v;$(".ddb span",d).textContent=o.dataset.v;d.classList.remove("err");$$(".ddo",d).forEach(x=>x.classList.toggle("on",x===o));closeDD();return}
- if(!e.target.closest(".dd"))closeDD();
  if(e.target.closest("[data-enq]"))openEnq();
  if(e.target.id==="modal"||e.target.closest("#modal .x"))$("#modal").classList.remove("on");
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDD();$("#modal").classList.remove("on")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#modal").classList.remove("on")});
 document.addEventListener("submit",e=>{const f=e.target.closest("form.enq:not(.nolead)");if(!f)return;e.preventDefault();
- const d=$(".dd",f);if(d&&!$("input",d).value){d.classList.add("err");$(".ddb",d).focus();return}
  const data=Object.fromEntries(new FormData(f));data.source=f.dataset.src;console.log("Lead (demo):",data); // TODO: backend POST
- $(".ok",f).style.display="block";f.reset();if(d)$(".ddb span",d).textContent="Select course"});
-function openEnq(col){$("#fm").innerHTML=`<div class="fh"><span class="ib">${ic("file")}</span><div><h3 style="font-size:18px">${col?"College Enquiry":"Enquire Now"}</h3><small>${col||"Admissions 2027 – we'll call you back"}</small></div></div>`+mk(col?"College Card Enquiry":"Floating Enquiry",col);$("#modal").classList.add("on")}
+ $(".ok",f).style.display="block";f.reset();const c=$('select[name="college"]',f);if(c)$('select[name="course"]',f).innerHTML=opts("Select course",courses())});
+function openEnq(col){$("#fm").innerHTML=`<div class="fh"><span class="ib">${ic("file")}</span><div><h3 style="font-size:18px">${col?"College Enquiry":"Admission Enquiry Form"}</h3><small>${col||"Direct Admission 2027 – we'll call you back"}</small></div></div>`+mk(col?"College Card Enquiry":"Floating Enquiry",col);$("#modal").classList.add("on")}
 
 /* ===== Fixed sidebar (har detail page par same widgets) + favicon ===== */
 function sideHTML(col){
  const why=[["brief","100% Placement Assistance"],["wallet","Scholarship assistance"],["filecheck","Direct admission – no counselling"],["home","Hostel & campus facilities"],["users","Experienced faculty, practical labs"],["shield","Safe, disciplined campus"]];
- return `<div class="card sw-reg"><span class="tg">Admissions 2027</span><h3>Secure Your Future Today</h3><p>Direct admission • Scholarships • Placement support</p><a class="btn yel lg pulse" href="admission-registration.html">Registration ${ic("arrow")}</a></div>
+ return `<div class="card sw-reg"><span class="tg">Direct Admission 2027</span><h3>Secure Your Future Today</h3><p>Direct admission • Scholarships • Placement support</p><a class="btn yel lg pulse" href="admission-registration.html">Registration ${ic("arrow")}</a></div>
 <div class="card"><h3>Quick Enquiry</h3>${mk("Detail Page – Sidebar",col)}</div>
 <div class="card"><h3>Why Students Choose BMGI</h3><ul class="chk">${why.map(([i,t])=>`<li>${ic(i)}<span>${t}</span></li>`).join("")}</ul></div>
 <div class="card"><h3>Downloads</h3><div class="dls">${CFG.downloads.map(([t,u])=>`<a href="${u}" download>${ic("dl")}${t}</a>`).join("")}</div></div>
-<div class="card hp"><h3>Need Help?</h3><p style="font-size:14.5px;color:#dbe5fb">Talk to our admission team.</p><a href="tel:${CFG.phones[0]}">${ic("phone")}${CFG.phones[0]}</a><a href="https://wa.me/${CFG.whatsapp}">${ic("chat")}WhatsApp us</a><a href="mailto:${CFG.emails[0]}">${ic("mail")}${CFG.emails[0]}</a></div>
 <div class="card"><h3>Follow Us</h3><div class="socl">${soc}</div></div>`}
 document.head.insertAdjacentHTML("beforeend",`<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B2559' stroke='%23FFB800' stroke-width='4'/%3E%3Ctext x='32' y='42' font-size='26' font-weight='700' text-anchor='middle' fill='%23FFB800' font-family='Arial'%3EB%3C/text%3E%3C/svg%3E">`);
 
