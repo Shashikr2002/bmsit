@@ -38,6 +38,8 @@ COLLEGES = [  # name, key, icon, programmes, doc section title
     ("Bhagwan Mahaveer College of Engineering and Management", "bmcem", "bank",
      ["B.Tech", "MBA", "BBA", "BCA", "MCA"], None),
     ("Vardhman College of Education", "vce", "book", ["B.Ed", "D.El.Ed"], "C. Vardhman College of Education"),
+    ("Veer Mahaveer College of Engineering and Management", "vmcem", "bank",
+     ["B.Tech (Artificial Intelligence & Data Science)", "B.Tech (Computer Science Engineering)", "B.Tech (Electrical Engineering)", "B.Tech (Mechanical Engineering)", "B.Tech (Electronics & Communication Engineering)", "B.Tech (Artificial Intelligence & Machine Learning)", "MBA", "MCA"], None),
 ]
 
 MENU = [
@@ -357,6 +359,7 @@ for name, key, _, _, dsec in COLLEGES:
                 TBL[key][norm(r[0])] = r
                 GT.setdefault(norm(r[0]), r)
     ABOUT[key] = next(blocks[i + 1]["t"] for i, b in enumerate(blocks) if b.get("t") == "About the Institution")
+ABOUT["vmcem"] = "Veer Mahaveer College of Engineering and Management offers B.Tech, MBA and MCA programmes at Jagdishpur, Sonipat."
 ABOUT["bmcem"] = "Part of Bhagwan Mahavir Group of Institutions at Jagdishpur, Sonipat, Haryana, offering engineering and management programmes."
 FIRST = lambda t: re.split(r"(?<=\.)\s", t)[0]
 

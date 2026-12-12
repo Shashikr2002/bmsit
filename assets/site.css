@@ -491,3 +491,5 @@ section{padding:26px 0}.st-sec{padding:6px 0}.sec-h{margin-bottom:18px}
 .sb{grid-template-columns:repeat(5,1fr)}
 @media(max-width:860px){section{padding:20px 0}.st-sec{padding:4px 0}.provs{grid-template-columns:1fr}.sb{grid-template-columns:1fr 1fr}.about .imgph{min-height:200px}}
 @media(max-width:600px){.center .btn{white-space:normal;text-align:center;max-width:100%}.slide .ph{padding-left:56px;padding-right:56px}.slide .ph h2{font-size:22px}.slide .ph p{font-size:13.5px}}
+/* v20: red top bar */
+.topbar{background:#D81F38}.topbar,.topbar a,.topbar .i{color:#fff}.topbar .soc a{border:1px solid rgba(255,255,255,.55)}@media(min-width:861px){.hd-side .hd-da{display:none}}

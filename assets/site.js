@@ -57,24 +57,25 @@ document.head.insertAdjacentHTML("beforeend","<style>#i-fb,#i-star,#i-play{fill:
 const sub=a=>"<ul class='sub'>"+a.map(([t,u,ch])=>ch?`<li class="has"><a href="${u||"#"}" data-t>${t}</a>${sub(ch)}</li>`:`<li><a href="${u}">${t}</a></li>`).join("")+"</ul>";
 /* Colleges mega menu: har college ka card, courses list mein; B.Tech/M.Tech click par khulte hain */
 /* college ke naam ke hisaab se icon */
-const MGI={msit:"cpu",bmcem:"hardhat",bmims:"med",bmce:"cap",vce:"teach",bmip:"tool"};
+const MGI={msit:"cpu",bmcem:"hardhat",bmims:"med",bmce:"cap",vce:"teach",bmip:"tool",vmcem:"cpu"};
 const megaCard=k=>{const row=COL.find(x=>x[4]===k);if(!row)return"";const[c,ps]=row,icn=MGI[k],items=[],grp={};
  const li=(p,t)=>`<li><a href="${cu(c,p)}">${t}</a></li>`;
  ps.forEach(p=>{const m=p.match(/^(.+?) \((.+)\)$/);if(!m){items.push(li(p,p));return}
   if(!grp[m[1]]){grp[m[1]]=[];items.push(m[1])}grp[m[1]].push(li(p,m[2]))});
  const rows=items.map(x=>grp[x]?`<li class="mdd"><button type="button" class="mdb" aria-expanded="false">${x}${ic("chev")}</button><ul>${grp[x].join("")}</ul></li>`:x).join("");
  return `<div class="mc"><a class="mch" href="${cl(c)}"><span class="ib">${ic(icn)}</span><b>${c}</b>${ic("r","go")}</a><ul class="ml">${rows}</ul></div>`};
-const megaHTML=()=>["msit","bmcem","bmims","bmce","vce","bmip"].map(megaCard).join("");
+const megaHTML=()=>["msit","bmcem","bmims","bmce","vce","bmip","vmcem"].map(megaCard).join("");
 const menuHTML=`<li><a href="index.html">Home</a></li>`+MENU.map(([t,u,ch],i)=>{const r=i>=6?" r":"";
  if(ch==="mega")return `<li class="has mega"><a href="${u}" data-t>${t}</a><div class="sub mega-box">${megaHTML()}</div></li>`;
  return `<li class="has${r}"><a href="${u||"#"}" data-t>${t}</a>${sub(ch)}</li>`}).join("")+`<li class="mx"><a href="tel:${CFG.phones[0]}">${ic("phone")} Call</a><a href="https://wa.me/${CFG.whatsapp}">${ic("chat")} WhatsApp</a></li>`;
 
-const soc=`<a href="index.html#social" aria-label="Facebook">${ic("fb")}</a><a href="index.html#social" aria-label="Instagram">${ic("ig")}</a><a href="index.html#social" aria-label="YouTube">${ic("yt")}</a><a href="index.html#social" aria-label="LinkedIn">${ic("in")}</a><a href="index.html#social" aria-label="Twitter (X)">${ic("tw")}</a>`;
+const soc=[["facebook-f","Facebook"],["instagram","Instagram"],["youtube","YouTube"],["linkedin-in","LinkedIn"],["x-twitter","Twitter (X)"]].map(([i,n])=>`<a href="index.html#social" aria-label="${n}"><i class="fab fa-${i}" aria-hidden="true"></i></a>`).join("");
+document.head.insertAdjacentHTML("beforeend",'<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">');
 /* Approvals & Affiliations row: [logo, naam, status, kin programmes ke liye, official site] */
 const affHTML=[["aicte.jpg","AICTE","Approved","Applicable Programmes","https://www.aicte-india.org/"],["pci.jpg","PCI","Approved","Pharmacy Programmes","https://pci.nic.in/"],["ncte.jpg","NCTE","Recognised","Teacher Education Programmes","https://ncte.gov.in/"],["mdu.png","MDU Rohtak","Affiliated","","https://mdu.ac.in/"],["hsbte.png","HSBTE","Affiliated","Polytechnic Programmes","https://hsbte.org.in/"],["uhs.png","Pt. BDS UHS","Affiliated","","https://uhsr.ac.in/"]].map(([f,n,st,pg,u])=>`<li><a href="${u}" target="_blank" rel="noopener"><img src="assets/img/${f}" alt="${n} logo" width="52" height="52"><span><b>${n}</b><em>${st}</em>${pg?`<small>(${pg})</small>`:""}</span></a></li>`).join("");
 
 document.body.insertAdjacentHTML("afterbegin",`<div class="topbar"><div class="wrap"><div class="l"><a href="mailto:${CFG.emails[0]}">${ic("mail")} ${CFG.emails[0]}</a><a href="tel:${CFG.phones[0]}">${ic("phone")} ${CFG.phones[0]}</a></div><div class="soc">${soc}</div></div></div>
-<div class="hd"><div class="wrap"><a class="hd-emb" href="index.html" aria-label="BMGI Home"><img src="assets/img/emblem.png" alt="Bhagwan Mahavir Group of Institutions emblem" width="135" height="154"></a><div class="hd-name"><h1>Bhagwan Mahavir Group of Institutions</h1><div class="hd-loc">Jagdishpur, Sonipat, Delhi NCR</div><div class="hd-tag"><span>A Group of Jain Minority Institutions</span></div><div class="hd-appr">Approved by Ministry of Education &amp; Ministry of Health and Family Welfare, Govt. of India</div></div><div class="hd-side"><b class="hd-da">Direct Admission 2027</b><a class="hd-apply" href="admission-registration.html">${ic("cap")} Apply Now</a><small>Apply Now for Direct Admission</small></div></div></div>
+<div class="hd"><div class="wrap"><a class="hd-emb" href="index.html" aria-label="BMGI Home"><img src="assets/img/emblem.png" alt="Bhagwan Mahavir Group of Institutions emblem" width="135" height="154"></a><div class="hd-name"><h1>Bhagwan Mahavir Group of Institutions</h1><div class="hd-loc">Jagdishpur, Sonipat, Delhi NCR</div><div class="hd-tag"><span>A Group of Jain Minority Institutions</span></div><div class="hd-appr">Approved by Ministry of Education &amp; Ministry of Health and Family Welfare, Govt. of India</div></div><div class="hd-side"><b class="hd-da">Direct Admission 2027</b><a class="hd-apply" href="admission-registration.html">${ic("cap")} Direct Admission</a></div></div></div>
 <div class="aff"><div class="wrap"><div class="aff-t">Approvals &amp; Affiliations</div><ul>${affHTML}</ul></div></div>
 <nav class="navbar" aria-label="Main"><div class="wrap"><a class="mtitle" href="index.html">BMGI</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">${ic("menu")}</button><ul id="menu">${menuHTML}</ul></div></nav>`);
 /* header (menu) ko body ke start mein hi rakhna hai; page content uske baad aata hai */
@@ -96,7 +97,7 @@ const EXPLORE=[["About Us","about.html"],["Academics","academics.html"],["Admiss
 const POLICY=[["Mandatory Disclosure","mandatory-disclosure-aicte.html"],["Student Support","student-support.html"],["Anti-Ragging","anti-ragging.html"],["Grievance Redressal","mandatory-disclosure-grievance-redressal.html"],["Internal Complaints Committee","mandatory-disclosure-icc.html"],["NIRF","nirf.html"],["Fee Refund Policy","admission-fee-refund-policy.html"],["Privacy Policy","privacy-policy.html"],["Terms & Conditions","terms-and-conditions.html"],["Disclaimer","disclaimer.html"],["Sitemap","sitemap.html"]];
 const FL=(t,l)=>`<li><a href="${l}">${t}</a></li>`;
 document.body.insertAdjacentHTML("beforeend",`<footer><div class="wrap">
-<div class="fb"><a class="logo" href="index.html">BMGI</a><div><h2>Bhagwan Mahavir Group of Institutions</h2><p>Jagdishpur, Sonipat, Delhi NCR • A Group of Jain Minority Institutions • Affiliated to MDU Rohtak (Haryana)</p></div><div class="soc">${soc}</div></div>
+<div class="fb"><a class="logo" href="index.html">BMGI</a><div><h2>Bhagwan Mahavir Group of Institutions</h2><p>Jagdishpur, Sonipat, Delhi NCR • A Group of Jain Minority Institutions • Affiliated to MDU Rohtak (Haryana)</p><p>Approved by Ministry of Education &amp; Ministry of Health and Family Welfare, Govt. of India</p></div><div class="soc">${soc}</div></div>
 <div class="fcta"><div><h3>Direct Admission 2027 is Open</h3><p>Direct admission on document verification – start with a quick registration.</p></div><div><a class="btn yel lg pulse" href="admission-registration.html">Registration ${ic("arrow")}</a><a class="btn out lg" href="index.html#enquiry">Contact Us</a></div></div>
 <div class="fg">
 <div><h4>Our Institutions</h4><ul class="bl">${COL.map(([c])=>FL(c,cl(c))).join("")}</ul></div>
@@ -142,7 +143,7 @@ function openEnq(col){$("#fm").innerHTML=`<div class="fh"><span class="ib">${ic(
 
 /* ===== Fixed sidebar (har detail page par same widgets) + favicon ===== */
 function sideHTML(col){
- const why=[["brief","100% Placement Assistance"],["wallet","Scholarship assistance"],["filecheck","Direct admission – no counselling"],["home","Hostel & campus facilities"],["users","Experienced faculty, practical labs"],["shield","Safe, disciplined campus"]];
+ const why=[["brief","100% Placement Assistance"],["wallet","Scholarship assistance"],["wallet","Affordable fee structure"],["spark","Free Wi-Fi"],["filecheck","Direct admission – no counselling"],["home","Hostel & campus facilities"],["users","Experienced faculty, practical labs"],["shield","Safe, disciplined campus"]];
  return `<div class="card sw-reg"><span class="tg">Direct Admission 2027</span><h3>Secure Your Future Today</h3><p>Direct admission • Scholarships • Placement support</p><a class="btn yel lg pulse" href="admission-registration.html">Registration ${ic("arrow")}</a></div>
 <div class="card"><h3>Quick Enquiry</h3>${mk("Detail Page – Sidebar",col)}</div>
 <div class="card"><h3>Why Students Choose BMGI</h3><ul class="chk">${why.map(([i,t])=>`<li>${ic(i)}<span>${t}</span></li>`).join("")}</ul></div>
@@ -151,6 +152,6 @@ function sideHTML(col){
 document.head.insertAdjacentHTML("beforeend",`<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B2559' stroke='%23FFB800' stroke-width='4'/%3E%3Ctext x='32' y='42' font-size='26' font-weight='700' text-anchor='middle' fill='%23FFB800' font-family='Arial'%3EB%3C/text%3E%3C/svg%3E">`);
 
 /* ===== Shared helpers: contact block, map, active menu item ===== */
-const contactHTML=()=>`<div>${ic("pin")}<span><b>Campus</b>${CFG.campus}</span></div><div>${ic("pin")}<span><b>Corporate Office</b>${CFG.corp}</span></div><div>${ic("phone")}<span><b>Phone</b>${CFG.phones.map(p=>`<a href="tel:${p}">${p}</a>`).join(" / ")}</span></div><div>${ic("mail")}<span><b>Email</b>${CFG.emails.map(p=>`<a href="mailto:${p}">${p}</a>`).join("<br>")}</span></div>`;
+const contactHTML=()=>`<div>${ic("pin")}<span><b>Campus</b>${CFG.campus}</span></div><div>${ic("pin")}<span><b>Corporate Office</b>${CFG.corp}</span></div><div>${ic("phone")}<span><b>Phone</b>${CFG.phones.map(p=>`<a href="tel:${p}">${p}</a>`).join(" / ")}</span></div><div>${ic("mail")}<span><b>Email</b>${CFG.emails.map(p=>`<a href="mailto:${p}">${p}</a>`).join("<br>")}</span></div><div>${ic("clock")}<span><b>Timing</b>${CFG.hours}</span></div>`;
 const mapSrc=()=>"https://www.google.com/maps?q="+encodeURIComponent(CFG.mapQ)+"&output=embed";
 (()=>{const cur=location.pathname.split("/").pop()||"index.html";$$("#menu a").forEach(a=>{if(a.getAttribute("href")===cur){a.setAttribute("aria-current","page");const t=a.closest("#menu>li");if(t)t.classList.add("act")}})})();
